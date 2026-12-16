@@ -231,4 +231,10 @@ FONTI_RSS = [
         "solo_mercato": True,
         "filtro_titolo": TERRITORIO_CAMPANIA,
     },
+    {
+        "nome": "TuttoNapoli",
+        "categoria": "Napoli",
+        "url": "https://news.google.com/rss/search?q=site:tuttonapoli.net+when:1d&hl=it&gl=IT&ceid=IT:it",
+        "solo_mercato": False,
+    },
 ]
