@@ -2,7 +2,7 @@ name: Radar Futbol Campano
 
 on:
   schedule:
-    - cron: "*/5 * * * *""
+    - cron: "*/5 * * * *"
   workflow_dispatch:
 
 permissions:
