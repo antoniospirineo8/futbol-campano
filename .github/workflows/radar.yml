@@ -1,0 +1,37 @@
+name: Radar Futbol Campano
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scansione:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Scarica file progetto
+        uses: actions/checkout@v4
+
+      - name: Configura Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Installa librerie
+        run: pip install -r requirements.txt
+
+      - name: Esegui scansione notizie
+        env:
+          TOKEN: ${{ secrets.TOKEN }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
+        run: python motore.py
+
+      - name: Salva database notizie
+        run: |
+          git config user.name "FutbolCampanoBot"
+          git config user.email "bot@futbolcampano.local"
+          git add notizie.db
+          git diff --staged --quiet || (git commit -m "Aggiorna archivio notizie" && git push)
